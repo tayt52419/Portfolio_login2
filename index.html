@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        MyPortfolio
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="#home">หน้าแรก</a></li>
+
+        <li><a href="#cert">เกียรติบัตร</a></li>
+
+        <li><a href="#performance">ผลงาน</a></li>
+
+        <li><a href="#contact">ติดต่อ</a></li>
+
+    </ul>
+
+    <div class="nav-right">
+
+        <a href="login.html" class="login-btn">
+            เข้าสู่ระบบ
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-box">
+
+        <img src="me.jpg" class="profile-img" alt="profile">
+
+        <h1 class="typing">
+            Hi, I'm Watcharachai
+        </h1>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="info-section">
+
+    <h2>About Me</h2>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>งานอดิเรก</h3>
+            <p>ฟังเพลง , เล่นเกม</p>
+        </div>
+
+        <div class="info-card">
+            <h3>ทักษะ</h3>
+            <p>HTML, CSS, JavaScript ภาษาอังกฤษ(Basic), Git</p>
+        </div>
+
+        <div class="info-card">
+            <h3>การศึกษา</h3>
+            <p>วิทยาลัยการอาชีพศรีสะเกษ</p>
+        </div>
+
+        <div class="info-card">
+            <h3>ชื่อ</h3>
+            <p>นายวัชรชัย ลาพงค์ , ชื่อเล่น เต</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CERTIFICATES ================= -->
+
+<section id="cert" class="certificates">
+
+    <h2>Certificates</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="buu.jpg" alt="">
+            <p>พื้นฐานการเขียนบท</p>
+        </div>
+
+        <div class="card">
+            <img src="capcut.jpg" alt="">
+            <p>สื่อวิดีทัศน์</p>
+        </div>
+
+        <div class="card">
+            <img src="อบรม.jpg" alt="">
+            <p>Business Plan</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="performance" class="performance">
+
+    <h2>Projects</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="ผลงาน1.jpg" alt="">
+            <p>IT Support System</p>
+        </div>
+
+        <div class="card">
+            <img src="z]1.png" alt="">
+            <p>Forex Analysis</p>
+        </div>
+
+        <div class="card">
+            <img src="hh.png" alt="">
+            <p>Book Store Web</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact-section">
+
+    <h2>Contact</h2>
+
+    <div class="contact-grid">
+
+        <a class="contact-card" href="mailto:taywatcharachai@gmail.com">
+
+            📧 Email
+
+            <span>Contact me anytime</span>
+
+        </a>
+
+        <a class="contact-card"
+            href="https://www.facebook.com/share/14bth23Qmjb/?mibextid=wwXIfr"
+            target="_blank">
+
+            📘 Facebook
+
+            <span>My Profile</span>
+
+        </a>
+
+        <a class="contact-card"
+            href="https://github.com"
+            target="_blank">
+
+            💻 GitHub
+
+            <span>My Projects</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+const textElement = document.querySelector(".typing");
+
+const texts = [
+
+    "Hi, I'm Watcharachai",
+
+    "My Portfolio",
+
+    "UI / UX Designer",
+
+    "Web Developer"
+
+];
+
+let index = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeEffect(){
+
+    const currentText = texts[index];
+
+    if(isDeleting){
+
+        charIndex--;
+
+    }else{
+
+        charIndex++;
+
+    }
+
+    textElement.textContent = currentText.substring(0,charIndex);
+
+    let speed = isDeleting ? 60 : 100;
+
+    if(!isDeleting && charIndex === currentText.length){
+
+        speed = 1500;
+
+        isDeleting = true;
+
+    }
+
+    if(isDeleting && charIndex === 0){
+
+        isDeleting = false;
+
+        index = (index + 1) % texts.length;
+
+        speed = 500;
+
+    }
+
+    setTimeout(typeEffect,speed);
+
+}
+
+typeEffect();
+
+</script>
+
+</body>
+</html>

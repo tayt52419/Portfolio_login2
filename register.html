@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-page">
+
+<div class="box">
+
+    <h2>สมัครสมาชิก</h2>
+
+    <input
+        id="user"
+        type="text"
+        placeholder="Username">
+
+    <input
+        id="pass"
+        type="password"
+        placeholder="Password">
+
+    <button onclick="register()">
+        สมัครสมาชิก
+    </button>
+
+    <div id="msg"></div>
+
+    <p>
+        มีบัญชีแล้ว?
+        <a href="login.html">เข้าสู่ระบบ</a>
+    </p>
+    <div class="back">
+    <a href="index.html">← กลับหน้า Portfolio</a>
+</div>
+
+</div>
+
+<script>
+
+async function register(){
+
+    const username = document.getElementById("user").value.trim();
+    const password = document.getElementById("pass").value.trim();
+    const msg = document.getElementById("msg");
+
+    if(username === "" || password === ""){
+
+        msg.style.color = "#f87171";
+        msg.innerText = "กรุณากรอกข้อมูลให้ครบ";
+        return;
+
+    }
+
+    try{
+
+        const res = await fetch("/register",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                username,
+                password
+            })
+
+        });
+
+        if(!res.ok){
+
+            throw new Error("Server Error");
+
+        }
+
+        const data = await res.json();
+
+        if(data.success){
+
+            msg.style.color = "#4ade80";
+            msg.innerText = "สมัครสมาชิกสำเร็จ กำลังไปหน้าเข้าสู่ระบบ...";
+
+            setTimeout(()=>{
+
+                window.location.href="login.html";
+
+            },1500);
+
+        }else{
+
+            msg.style.color="#f87171";
+            msg.innerText=data.message || "สมัครสมาชิกไม่สำเร็จ";
+
+        }
+
+    }catch(err){
+
+        console.error(err);
+
+        msg.style.color="#f87171";
+        msg.innerText="เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ";
+
+    }
+
+}
+
+document.addEventListener("keypress",(e)=>{
+
+    if(e.key==="Enter"){
+
+        register();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

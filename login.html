@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+   <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-box">
+
+    <h1>เข้าสู่ระบบ</h1>
+
+    <div class="input-group">
+
+        <label>ชื่อผู้ใช้</label>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username">
+
+    </div>
+
+    <div class="input-group">
+
+        <label>รหัสผ่าน</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password">
+
+    </div>
+
+    <button onclick="login()">
+        เข้าสู่ระบบ
+    </button>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="link">
+
+        ยังไม่มีบัญชี ?
+
+        <a href="register.html">
+            สมัครสมาชิก
+        </a>
+
+    </div>
+
+    <div class="back">
+
+        <a href="index.html">
+            ← กลับหน้า Portfolio
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+async function login(){
+
+    const username=document.getElementById("username").value.trim();
+    const password=document.getElementById("password").value.trim();
+    const msg=document.getElementById("msg");
+
+    if(username==="" || password===""){
+
+        msg.style.color="#f87171";
+        msg.innerText="กรุณากรอกข้อมูลให้ครบ";
+        return;
+
+    }
+
+    try{
+
+        const res=await fetch("/login",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                username,
+                password
+            })
+
+        });
+
+        const data=await res.json();
+
+        if(data.success){
+
+            localStorage.setItem("loginUser",username);
+
+            msg.style.color="#4ade80";
+            msg.innerText="เข้าสู่ระบบสำเร็จ";
+
+            setTimeout(()=>{
+
+                location.href="index.html";
+
+            },1000);
+
+        }else{
+
+            msg.style.color="#f87171";
+            msg.innerText="ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+
+        }
+
+    }catch(err){
+
+        msg.style.color="#f87171";
+        msg.innerText="ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้";
+
+    }
+
+}
+
+document.addEventListener("keypress",(e)=>{
+
+    if(e.key==="Enter"){
+
+        login();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
